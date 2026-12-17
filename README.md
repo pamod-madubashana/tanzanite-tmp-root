@@ -20,11 +20,11 @@ set by `apply_props.sh` persist.
 
 Control center after the verified run:
 
-![HyperOS 4 control center](screenshots/control-center.png)
+<img src="screenshots/control-center.png" width="300" alt="HyperOS 4 control center">
 
 Display & brightness with Advanced textures and Soft glass unlocked:
 
-![Advanced textures settings](screenshots/advanced-textures-settings.png)
+<img src="screenshots/advanced-textures-settings.png" width="300" alt="Advanced textures settings">
 
 ## What was wrong and what was fixed
 
