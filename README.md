@@ -20,9 +20,9 @@ set by `apply_props.sh` persist.
 
 <table>
   <tr>
-    <td><img src="screenshots/control-center.png" width="300" alt="HyperOS 4 control center"><br>Control center after the verified run</td>
-    <td><img src="screenshots/advanced-textures-settings.png" width="300" alt="Advanced textures settings"><br>Display &amp; brightness with Advanced textures on</td>
-    <td><img src="screenshots/visual-style-inside.png" width="300" alt="Visual style inside"><br>Visual style with Soft glass selected</td>
+    <td><img src="screenshots/control-center.png" width="250" alt="HyperOS 4 control center"><br>Control center after the verified run</td>
+    <td><img src="screenshots/advanced-textures-settings.png" width="250" alt="Advanced textures settings"><br>Display &amp; brightness with Advanced textures on</td>
+    <td><img src="screenshots/visual-style-inside.png" width="250" alt="Visual style inside"><br>Visual style with Soft glass selected</td>
   </tr>
 </table>
 
