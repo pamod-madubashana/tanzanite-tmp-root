@@ -1,0 +1,41 @@
+# Attribution & Licensing
+
+`src/timer.c` is a derived work of
+[Dream-Rainy/CVE-2026-98260](https://github.com/Dream-Rainy/CVE-2026-98260),
+which is itself derived from
+[YuKongA/CVE-2026-98260](https://github.com/YuKongA/CVE-2026-98260) and
+related work by [AzirX1337](https://github.com/AzirX1337).
+
+PuddingRoot and its custom device profiles, scripts, and glue code are licensed
+under the GNU General Public License v3.0 (GPL-3.0). Upstream exploit code is
+attributed to original authors under MIT / permissive terms. Explicit permission
+is granted for integration and reuse into compatible open-source projects
+(including [Shark-en](https://github.com/kpgc10kai/Shark-en)).
+
+Local changes in this repository:
+
+1. `write_ksu_script()` reads the manager package from the `KSU_PKG`
+   environment variable (default `me.weishu.kernelsu`) so the same binary works
+   with stock KernelSU, KernelSU-Next, SukiSU, or a package-name-spoofed
+   manager.
+2. The `pudding-global` profile (`src/devices/pudding-global/offsets.h`) carries
+   the constants for the Xiaomi 17 Global `HyperOS 4.0.1.0.XPCMIXM.D01` build
+   (kernel `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k`).
+3. Merged Dream-Rainy's commit `9d1f48e` ("exit after success instead of
+   parking"): after `KSU_LOADED`, the exploit waits 10 s, releases spray
+   sockets, and exits cleanly instead of parking. `GL_PARK=1` restores old
+   park behavior.
+4. Ships two payload binaries: `libtimer.so` (global,
+   `devices/pudding-global/offsets.h`) and `libtimer-cn.so` (China,
+   `devices/pudding/offsets.h`, verified upstream). The app picks one at
+   runtime based on the build's region (CN vs global).
+
+`TASK_ALLOC_BYTES = 0x1840` was confirmed on hardware with `tools/taskleak.c`
+(`req=0x1840 alloc=0x1840` at `COPY_PROCESS_LOW21=0xf42d8`).
+
+5. This repository adds the fresh-pool fix that made the staged fake chain work
+   on the locked Redmi Note 14 4G / HyperOS 4 target: `stash_pools()` preserves
+   every successful plant's socket pool, `run_plant()` allocates a fresh pool
+   for the next stage, and `release_spray()` closes all preserved pools only
+   after KernelSU is loaded. Spray windows were also widened to 4000/5000 ms
+   with 10 rounds.
